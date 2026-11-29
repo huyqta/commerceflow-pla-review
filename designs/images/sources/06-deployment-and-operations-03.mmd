@@ -1,0 +1,8 @@
+flowchart LR
+    Traffic["Traffic nội bộ"] --> Service["Kubernetes Service"]
+    Service --> Pod1["Gateway Pod 1"]
+    Service --> Pod2["Gateway Pod 2"]
+    HPA["HPA: theo dõi CPU"] -. "Điều chỉnh số Pod" .-> Pod1
+    HPA -. "Điều chỉnh số Pod" .-> Pod2
+    Probes["Readiness / liveness probes"] -. "Kiểm tra" .-> Pod1
+    Probes -. "Kiểm tra" .-> Pod2

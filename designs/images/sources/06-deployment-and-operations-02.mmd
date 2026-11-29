@@ -1,0 +1,8 @@
+flowchart TB
+    User["Người dùng"] --> Web["Web hosting phù hợp"] --> Gateway["Cloud Run<br/>API Gateway"]
+    Gateway --> Services["Backend services<br/>dự kiến trên Cloud Run"]
+    Services --> SQL[("Cloud SQL<br/>PostgreSQL")]
+    Services --> PubSub["Pub/Sub"]
+    Services --> Secret["Secret Manager"]
+    CI["GitHub Actions"] -. "Build / triển khai theo kế hoạch" .-> Gateway
+    Observe["Logging / Monitoring / tracing"] -. "Quan sát" .-> Services

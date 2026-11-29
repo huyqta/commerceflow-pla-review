@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph Producer["Service phát"]
+        Order["Cập nhật Order"] -->|"Cùng transaction trong thiết kế"| Outbox[("Outbox event")]
+        Outbox --> Worker["Outbox publisher"]
+    end
+    Worker -->|"Publish / retry"| Broker["Event bus / broker"]
+    subgraph Consumer["Service nhận"]
+        Inbox[("Inbox: event đã xử lý")] --> Handler["Business handler"]
+        Inbox -->|"Trùng eventId"| Skip["Bỏ qua bản trùng"]
+    end
+    Broker -->|"Có thể giao lại"| Inbox

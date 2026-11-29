@@ -1,0 +1,26 @@
+flowchart TB
+    Client["Web / API client"]
+    subgraph Presentation["1. Presentation"]
+        Controller["Controller<br/>Nhận request, trả response"]
+    end
+    subgraph Application["2. Application"]
+        UseCase["Use case<br/>Điều phối công việc"]
+        Ports["Ports / interfaces"]
+    end
+    subgraph Domain["3. Domain"]
+        Aggregate["Order aggregate<br/>Quy tắc và trạng thái"]
+        Values["Value objects<br/>Money, Quantity"]
+        Events["Domain events"]
+    end
+    subgraph Infrastructure["4. Infrastructure"]
+        Repo["Repository adapter"]
+        Bus["Event bus adapter"]
+        Other["Catalog / Inventory / Payment adapters"]
+    end
+    Client --> Controller --> UseCase --> Aggregate
+    Aggregate --> Values
+    Aggregate --> Events
+    UseCase --> Ports
+    Repo -. "Hiện thực" .-> Ports
+    Bus -. "Hiện thực" .-> Ports
+    Other -. "Hiện thực" .-> Ports

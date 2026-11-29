@@ -1,0 +1,4 @@
+flowchart LR
+    Request["Request<br/>correlationId: trace-123"] --> GW["Gateway log<br/>trace-123"] --> Order["Order log<br/>trace-123"]
+    Order --> Inv["Inventory log<br/>trace-123"]
+    Order --> Pay["Payment log<br/>trace-123"]

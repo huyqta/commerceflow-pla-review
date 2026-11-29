@@ -1,0 +1,29 @@
+erDiagram
+    ORDER ||--o{ ORDER_ITEM : "có nhiều dòng"
+    ORDER {
+        string id PK
+        string orderNumber UK
+        string customerId
+        string status
+        decimal totalAmount
+        string currency
+        string idempotencyKey UK
+        string correlationId
+    }
+    ORDER_ITEM {
+        string id PK
+        string orderId FK
+        string productId
+        int quantity
+        decimal unitPrice
+        decimal subtotal
+    }
+    OUTBOX_EVENT {
+        string id PK
+        string aggregateId
+        string eventType
+        json payload
+        string status
+        int retryCount
+        string correlationId
+    }

@@ -1,0 +1,3 @@
+flowchart LR
+    Request["Yêu cầu sản phẩm"] --> Controller["CatalogController"] --> Repo["CatalogRepository"] --> Store[("In-memory data")]
+    Store --> Repo --> Controller

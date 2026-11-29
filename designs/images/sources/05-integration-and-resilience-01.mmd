@@ -1,0 +1,5 @@
+flowchart LR
+    Create["Tạo đơn<br/>PENDING"] --> Reserve["Giữ hàng"]
+    Reserve -->|"Thành công"| Pay["Thanh toán"]
+    Pay -->|"Thành công"| Confirm["Xác nhận đơn"]
+    Pay -->|"Thất bại"| Release["Bù trừ: trả hàng"] --> Cancel["Hủy đơn"]

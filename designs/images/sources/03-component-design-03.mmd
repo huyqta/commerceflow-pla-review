@@ -1,0 +1,8 @@
+flowchart LR
+    Request["HTTP request"] --> Route{"Route?"}
+    Auth["Kiểm tra token / quyền"] --> Route
+    Route -->|"Products"| C["Catalog"]
+    Route -->|"Orders"| O["Ordering"]
+    Route -->|"Inventory"| I["Inventory"]
+    Route -->|"Health"| H["Health endpoint"]
+    Route --> Response["HTTP response"]

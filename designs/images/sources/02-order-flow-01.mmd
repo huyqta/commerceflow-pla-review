@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    actor User as Người dùng
+    participant Web as Web UI
+    participant GW as API Gateway
+    participant Order as PlaceOrderUseCase
+    participant Catalog as Catalog
+    participant Inventory as Inventory
+    participant Payment as Payment simulator
+
+    User->>Web: Chọn sản phẩm và đặt hàng
+    Web->>GW: Gửi yêu cầu tạo đơn
+    GW->>Order: Chuyển yêu cầu
+    Order->>Catalog: Lấy sản phẩm và giá
+    Catalog-->>Order: Thông tin sản phẩm
+    Order->>Order: Tạo và lưu đơn PENDING
+    Order->>Inventory: Yêu cầu giữ hàng
+    alt Không đủ hàng
+        Inventory-->>Order: Giữ hàng thất bại
+        Order->>Order: Chuyển sang REJECTED
+        Order-->>GW: Trả kết quả thất bại
+    else Giữ hàng thành công
+        Inventory-->>Order: Đã giữ hàng
+        Order->>Payment: Yêu cầu thanh toán
+        alt Thanh toán thành công
+            Payment-->>Order: Thành công
+            Order->>Order: Chuyển sang CONFIRMED
+            Order-->>GW: Trả kết quả thành công
+        else Thanh toán thất bại
+            Payment-->>Order: Thất bại
+            Order->>Order: Chuyển sang CANCELLED
+            Order->>Inventory: Trả lại hàng đã giữ
+            Order-->>GW: Trả kết quả thất bại
+        end
+    end
+    GW-->>Web: HTTP response
+    Web-->>User: Hiển thị kết quả

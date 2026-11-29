@@ -1,0 +1,7 @@
+flowchart TB
+    Cmd["Create / Place Order command"] --> UC["Order use case"]
+    UC --> Aggregate["Order aggregate"]
+    UC --> CatalogPort["Catalog port"]
+    UC --> InventoryPort["Inventory port"]
+    UC --> PaymentPort["Payment port"]
+    UC --> RepoPort["Order repository port"]

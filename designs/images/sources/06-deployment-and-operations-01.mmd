@@ -1,0 +1,7 @@
+flowchart TB
+    Dev["Máy developer"]
+    subgraph Compose["Docker Compose"]
+        Gateway["API Gateway container"] -->|"DATABASE_URL"| DB[("PostgreSQL container")]
+    end
+    Dev -->|"HTTP :3000"| Gateway
+    Dev -->|"PostgreSQL :5432"| DB

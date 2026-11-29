@@ -1,0 +1,21 @@
+flowchart TB
+    User["Người dùng"] --> Web["Web UI"] --> GW["API Gateway<br/>Xác thực và định tuyến"]
+    subgraph Services["Các service nghiệp vụ dự kiến"]
+        Catalog["Catalog Service"]
+        Order["Order Service<br/>Điều phối đơn hàng"]
+        Inventory["Inventory Service"]
+        Payment["Payment Service / simulator"]
+    end
+    GW --> Catalog
+    GW --> Order
+    GW --> Inventory
+    Order -->|"Tra cứu / command"| Catalog
+    Order -->|"Reserve / release"| Inventory
+    Order -->|"Yêu cầu thanh toán"| Payment
+    Order -. "Integration events" .-> Bus["Event bus / Pub/Sub"]
+    Bus -. "Phân phối events" .-> Inventory
+    Bus -. "Phân phối events" .-> Payment
+    Catalog --> CDB[("Dữ liệu Catalog")]
+    Order --> ODB[("Dữ liệu Ordering")]
+    Inventory --> IDB[("Dữ liệu Inventory")]
+    Payment --> PDB[("Dữ liệu Payment")]

@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> PENDING: Tạo đơn
+    PENDING --> CONFIRMED: Giữ hàng và thanh toán thành công
+    PENDING --> REJECTED: Không đủ hàng
+    PENDING --> CANCELLED: Thanh toán thất bại
+    CONFIRMED --> [*]
+    REJECTED --> [*]
+    CANCELLED --> [*]

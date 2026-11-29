@@ -1,0 +1,4 @@
+flowchart LR
+    User["Người dùng"] -->|"Thao tác"| UI["Trang sản phẩm / đơn hàng"]
+    UI -->|"Gọi hàm API"| API["WebApiClient"] -->|"HTTP"| Gateway["API Gateway"]
+    Gateway -->|"JSON response"| API -->|"Dữ liệu / lỗi"| UI

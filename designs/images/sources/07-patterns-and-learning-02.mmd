@@ -1,0 +1,6 @@
+flowchart LR
+    A["CreateOrderCommand"] --> B["CreateOrderUseCase"]
+    B --> C["Order.create: factory"] --> D["Order aggregate"]
+    D --> E["Quantity và Money"]
+    B --> F["OrderRepository: port"] --> G["In-memory adapter"]
+    D --> H["Domain event"]

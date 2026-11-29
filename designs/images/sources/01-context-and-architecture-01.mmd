@@ -1,0 +1,14 @@
+flowchart LR
+    U["Người dùng<br/>Admin / Staff / Viewer"]
+    subgraph CF["CommerceFlow"]
+        C["Catalog<br/>Sản phẩm và giá"]
+        I["Inventory<br/>Tồn kho"]
+        O["Ordering<br/>Đơn hàng"]
+        P["Payment<br/>Thanh toán mô phỏng"]
+    end
+    U --> C
+    U --> I
+    U --> O
+    O -->|"Kiểm tra sản phẩm"| C
+    O -->|"Giữ / trả hàng"| I
+    O -->|"Yêu cầu thanh toán"| P

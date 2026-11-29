@@ -1,0 +1,5 @@
+flowchart TB
+    Request["ReserveStock<br/>orderId + danh sách sản phẩm"] --> Check{"Hợp lệ và đủ hàng?"}
+    Check -->|"Có"| Reserve["Giảm available<br/>tăng reserved"] --> Record["Lưu reservation"]
+    Check -->|"Không"| Reject["Từ chối / hoàn tác<br/>item đã giữ"]
+    Record -->|"Thanh toán lỗi"| Release["ReleaseStock<br/>trả hàng về available"]

@@ -1,0 +1,3 @@
+flowchart LR
+    Order["Order use case"] -->|"orderId + số tiền"| Port["PaymentPort"] --> Simulator["Payment simulator"]
+    Simulator -->|"Thành công / thất bại"| Order

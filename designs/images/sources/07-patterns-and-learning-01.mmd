@@ -1,0 +1,9 @@
+flowchart TB
+    Problem1["Logic nghiệp vụ phụ thuộc database"] --> P1["Repository + Ports / Adapters"]
+    Problem2["Đơn có nhiều trạng thái"] --> P2["Aggregate + State machine"]
+    Problem3["Nhiều service cùng xử lý đơn"] --> P3["Saga + Compensation"]
+    Problem4["Lưu DB xong nhưng gửi event lỗi"] --> P4["Transactional Outbox"]
+    Problem5["Event được giao nhiều lần"] --> P5["Inbox + Idempotency"]
+    Problem6["Lỗi tạm thời từ service khác"] --> P6["Retry + Backoff + DLQ"]
+    Problem7["Khó tìm lỗi qua nhiều service"] --> P7["Correlation ID + Observability"]
+    Problem8["Cần tách hệ thống dần"] --> P8["Modular monolith + Strangler Fig"]
